@@ -114,6 +114,16 @@ for (const route of seo.routes) {
 const home = seo.routes.find((route) => route.key === 'home' && route.lang === 'pt')
 await writeFile(join(dist, 'index.html'), template.replace(marker, head(home)))
 
+// 404.html: a Vercel serve este arquivo, com status 404, para qualquer endereço
+// que não exista. O app inicia nele e mostra a página "não encontrada".
+await writeFile(
+  join(dist, '404.html'),
+  template.replace(
+    marker,
+    ['<title>Página não encontrada — TERA</title>', '<meta name="robots" content="noindex" />'].join('\n    '),
+  ),
+)
+
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -135,4 +145,4 @@ ${alternates}
 `
 await writeFile(join(dist, 'sitemap.xml'), sitemap)
 
-console.log(`✓ metadados por idioma: ${seo.routes.map((route) => route.path).join(', ')} + sitemap.xml`)
+console.log(`✓ metadados por idioma: ${seo.routes.map((route) => route.path).join(', ')} + 404.html + sitemap.xml`)

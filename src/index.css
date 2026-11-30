@@ -203,3 +203,61 @@ html.is-locked body {
 .legal li::marker {
   color: var(--color-mint);
 }
+
+/* Página 404 */
+.nf-block {
+  animation: nf-in 0.7s var(--ease-cine) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nf-drift {
+  animation: nf-drift 7s ease-in-out infinite;
+}
+.nf-spin {
+  animation: nf-spin 14s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 14px rgba(46, 230, 176, 0.55));
+}
+.nf-float {
+  animation: nf-float 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nf-orbit {
+  animation: nf-orbit 40s linear infinite;
+}
+@keyframes nf-in {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.4);
+  }
+}
+@keyframes nf-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -16px);
+  }
+}
+@keyframes nf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nf-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(25deg);
+  }
+}
+@keyframes nf-orbit {
+  to {
+    stroke-dashoffset: -240;
+  }
+}

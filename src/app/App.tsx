@@ -9,7 +9,8 @@ import { Footer } from '../layout/Footer'
 import { Header } from '../layout/Header'
 import { Intro, shouldPlayIntro } from '../layout/Intro'
 import { Home } from '../pages/Home'
-import { LegalPage, NotFound } from '../pages/Legal'
+import { LegalPage } from '../pages/Legal'
+import { NotFound } from '../pages/NotFound'
 import seo from '../seo/routes.json'
 import { useSeo, type RouteKey } from '../seo/useSeo'
 import type { Lang } from '../content/types'
@@ -37,7 +38,7 @@ interface PageProps {
 
 /** Moldura comum a todas as rotas: idioma, SEO, cabeçalho, rodapé, cookies e abertura. */
 function Page({ lang, route, introDone, onIntroDone, children }: PageProps) {
-  useSeo(route === 'notFound' ? 'home' : route, lang)
+  useSeo(route === 'notFound' ? null : route, lang)
   const { scrollTo } = useScroll()
   const location = useLocation()
 

@@ -489,8 +489,11 @@ export const en: Content = {
   },
 
   notFound: {
-    title: 'Page not found.',
-    text: 'The address you were looking for does not exist or has been moved.',
-    cta: 'Go to home',
+    code: 'Error 404',
+    title: 'This piece is out of place.',
+    text: 'The page you are looking for does not exist or has been moved. The rest of the ecosystem is still in place.',
+    cta: 'Back to home',
+    links: 'Or continue to',
+    illustration: 'The number 404 built from blocks, with one green block loose and out of place.',
   },
 }

@@ -45,8 +45,10 @@ const link = (rel: string, href: string, hreflang?: string) =>
  * O HTML estático de cada rota já sai do build com os mesmos metadados
  * (scripts/prerender-meta.mjs), que é o que buscadores e redes sociais leem.
  */
-export function useSeo(key: RouteKey, lang: Lang) {
+export function useSeo(key: RouteKey | null, lang: Lang) {
   useEffect(() => {
+    // Rota inexistente: a própria página 404 cuida do título e do noindex.
+    if (!key) return
     const route = seo.routes.find((item) => item.key === key && item.lang === lang)
     if (!route) return
     const url = seo.origin + route.path

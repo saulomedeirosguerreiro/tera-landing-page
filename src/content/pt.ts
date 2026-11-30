@@ -498,9 +498,12 @@ export const pt = {
   },
 
   notFound: {
-    title: 'Página não encontrada.',
-    text: 'O endereço que você procurou não existe ou foi movido.',
-    cta: 'Ir para o início',
+    code: 'Erro 404',
+    title: 'Esta peça saiu do lugar.',
+    text: 'A página que você procura não existe ou foi movida. O restante do ecossistema continua no lugar.',
+    cta: 'Voltar para o início',
+    links: 'Ou siga para',
+    illustration: 'O número 404 montado em blocos, com um bloco verde solto, fora do lugar.',
   },
 }
 
