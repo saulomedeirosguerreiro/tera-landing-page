@@ -1,0 +1,48 @@
+{
+  "origin": "https://tera.com.br",
+  "ogImage": "/og-image.png",
+  "routes": [
+    {
+      "key": "home",
+      "lang": "pt",
+      "path": "/pt",
+      "title": "TERA — Tecnologia que transforma ideias em realidade",
+      "description": "Tech Company em Fortaleza que conecta tecnologia, criatividade e fabricação: desenvolvimento de software, soluções tecnológicas, impressão 3D, brindes corporativos e desenvolvimento de produtos."
+    },
+    {
+      "key": "home",
+      "lang": "en",
+      "path": "/en",
+      "title": "TERA — Technology that turns ideas into reality",
+      "description": "Tech Company based in Fortaleza, Brazil, connecting technology, creativity and fabrication: software development, technology solutions, 3D printing, corporate gifts and product development."
+    },
+    {
+      "key": "privacy",
+      "lang": "pt",
+      "path": "/pt/privacidade",
+      "title": "Política de Privacidade — TERA",
+      "description": "Como a TERA trata dados pessoais neste site, em conformidade com a LGPD."
+    },
+    {
+      "key": "privacy",
+      "lang": "en",
+      "path": "/en/privacy",
+      "title": "Privacy Policy — TERA",
+      "description": "How TERA handles personal data on this website, in accordance with the Brazilian LGPD."
+    },
+    {
+      "key": "cookies",
+      "lang": "pt",
+      "path": "/pt/cookies",
+      "title": "Política de Cookies — TERA",
+      "description": "Cookies e tecnologias de armazenamento utilizados no site da TERA e como gerenciá-los."
+    },
+    {
+      "key": "cookies",
+      "lang": "en",
+      "path": "/en/cookies",
+      "title": "Cookie Policy — TERA",
+      "description": "Cookies and storage technologies used on the TERA website and how to manage them."
+    }
+  ]
+}
