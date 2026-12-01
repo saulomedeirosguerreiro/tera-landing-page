@@ -91,12 +91,12 @@ export function Footer() {
           <nav aria-label={t.footer.legal}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>
-                <Link to={routePath('privacy', t.lang)} className="transition-colors hover:text-mint">
+                <Link to={routePath('privacy')} className="transition-colors hover:text-mint">
                   {t.footer.privacy}
                 </Link>
               </li>
               <li>
-                <Link to={routePath('cookies', t.lang)} className="transition-colors hover:text-mint">
+                <Link to={routePath('cookies')} className="transition-colors hover:text-mint">
                   {t.footer.cookies}
                 </Link>
               </li>

@@ -11,7 +11,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
   return (
     <article className="shell legal max-w-3xl pb-28 pt-36 md:pt-44">
       <Link
-        to={routePath('home', t.lang)}
+        to={routePath('home')}
         className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-ice/60 transition-colors hover:text-mint"
       >
         ← {t.legalPage.back}

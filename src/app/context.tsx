@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useScroll } from '../animations/motion'
-import { useContent } from '../i18n'
 import { routePath, type RouteKey } from '../seo/useSeo'
 import type { SectionId, UnitId } from '../content/types'
 
@@ -27,11 +26,10 @@ export type SectionTarget = SectionId | `unit-${UnitId}`
  * a partir das páginas legais, navega para a home com a âncora.
  */
 export function useSectionNav() {
-  const { lang } = useContent()
   const route = useRouteKey()
   const navigate = useNavigate()
   const { scrollTo } = useScroll()
-  const home = routePath('home', lang)
+  const home = routePath('home')
 
   const href = useCallback((id: SectionTarget) => (id === 'top' ? home : `${home}#${id}`), [home])
 

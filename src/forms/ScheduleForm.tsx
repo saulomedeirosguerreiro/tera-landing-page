@@ -390,7 +390,7 @@ export function ScheduleForm() {
               {error('consent')}
               <p id={id('privacy')} className="mt-3 text-xs leading-relaxed text-mist">
                 {f.privacyNotice}{' '}
-                <Link to={routePath('privacy', t.lang)} className="text-ice underline decoration-ice/30 underline-offset-4 hover:text-mint">
+                <Link to={routePath('privacy')} className="text-ice underline decoration-ice/30 underline-offset-4 hover:text-mint">
                   {f.privacyLink}
                 </Link>
                 .

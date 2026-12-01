@@ -1,8 +1,5 @@
-import { Link } from 'react-router-dom'
 import { track } from '../analytics/ga'
-import { useRouteKey } from '../app/context'
-import { useContent } from '../i18n'
-import { routePath } from '../seo/useSeo'
+import { useContent, useLang } from '../i18n'
 import type { Lang } from '../content/types'
 
 const LANGS: { id: Lang; label: string; name: string }[] = [
@@ -10,11 +7,10 @@ const LANGS: { id: Lang; label: string; name: string }[] = [
   { id: 'en', label: 'EN', name: 'English' },
 ]
 
-/** Seletor PT/EN: leva à mesma página no outro idioma (cada idioma tem URL própria). */
+/** Seletor PT/EN: troca o idioma na própria página (a URL não muda) e lembra a escolha. */
 export function LangSwitch({ className = '' }: { className?: string }) {
   const t = useContent()
-  const route = useRouteKey()
-  const key = route === 'notFound' ? 'home' : route
+  const { lang: current, setLang } = useLang()
 
   return (
     <nav aria-label={t.nav.language} className={`flex items-center gap-1 text-xs font-semibold tracking-[0.18em] ${className}`}>
@@ -25,19 +21,22 @@ export function LangSwitch({ className = '' }: { className?: string }) {
               /
             </span>
           )}
-          <Link
-            to={routePath(key, lang.id)}
-            hrefLang={lang.id === 'pt' ? 'pt-BR' : 'en'}
+          <button
+            type="button"
             lang={lang.id === 'pt' ? 'pt-BR' : 'en'}
             aria-label={lang.name}
-            aria-current={t.lang === lang.id ? 'true' : undefined}
-            onClick={() => t.lang !== lang.id && track('language_switch', { to: lang.id })}
-            className={`rounded px-1.5 py-1 transition-colors duration-300 ${
-              t.lang === lang.id ? 'text-mint' : 'text-ice/55 hover:text-ice'
+            aria-pressed={current === lang.id}
+            onClick={() => {
+              if (current === lang.id) return
+              track('language_switch', { to: lang.id })
+              setLang(lang.id)
+            }}
+            className={`cursor-pointer rounded px-1.5 py-1 tracking-[0.18em] transition-colors duration-300 ${
+              current === lang.id ? 'text-mint' : 'text-ice/55 hover:text-ice'
             }`}
           >
             {lang.label}
-          </Link>
+          </button>
         </span>
       ))}
     </nav>

@@ -8,50 +8,49 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/pt",
-      "permanent": false
+      "source": "/pt",
+      "destination": "/",
+      "permanent": true
     },
     {
-      "source": "/privacidade",
-      "destination": "/pt/privacidade",
-      "permanent": false
+      "source": "/en",
+      "destination": "/?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/pt/privacidade",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/privacidade?lang=en",
+      "permanent": true
     },
     {
       "source": "/privacy",
-      "destination": "/en/privacy",
-      "permanent": false
+      "destination": "/privacidade?lang=en",
+      "permanent": true
     },
     {
-      "source": "/cookies",
-      "destination": "/pt/cookies",
-      "permanent": false
+      "source": "/pt/cookies",
+      "destination": "/cookies",
+      "permanent": true
+    },
+    {
+      "source": "/en/cookies",
+      "destination": "/cookies?lang=en",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/pt",
-      "destination": "/pt/index.html"
+      "source": "/privacidade",
+      "destination": "/privacidade/index.html"
     },
     {
-      "source": "/en",
-      "destination": "/en/index.html"
-    },
-    {
-      "source": "/pt/privacidade",
-      "destination": "/pt/privacidade/index.html"
-    },
-    {
-      "source": "/pt/cookies",
-      "destination": "/pt/cookies/index.html"
-    },
-    {
-      "source": "/en/privacy",
-      "destination": "/en/privacy/index.html"
-    },
-    {
-      "source": "/en/cookies",
-      "destination": "/en/cookies/index.html"
+      "source": "/cookies",
+      "destination": "/cookies/index.html"
     }
   ],
   "headers": [

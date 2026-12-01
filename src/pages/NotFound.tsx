@@ -154,7 +154,7 @@ export function NotFound() {
         <p className="lead mt-6 max-w-md">{t.notFound.text}</p>
 
         <Link
-          to={routePath('home', t.lang)}
+          to={routePath('home')}
           className="mt-9 rounded-full bg-mint px-7 py-4 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-ice md:text-base"
         >
           {t.notFound.cta}

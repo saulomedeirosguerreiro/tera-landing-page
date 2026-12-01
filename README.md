@@ -14,7 +14,7 @@ React 19 · Vite · TypeScript · Tailwind CSS v4 · Three.js (direto, sem wrapp
 npm install
 cp .env.example .env   # opcional: só é necessário para o envio do formulário e o GA4
 npm run dev            # http://localhost:5173  (inclui /api/contact em modo dev)
-npm run build          # typecheck + build + HTML por idioma + sitemap
+npm run build          # typecheck + build + HTML por rota + sitemap
 npm run preview        # serve a pasta dist
 npm run lint
 ```
@@ -26,7 +26,7 @@ Requer Node 20+.
 ```
 api/contact.ts            Função serverless: valida (Zod), anti-spam e encaminha ao Google Forms
 shared/contact-schema.ts  Schema único do formulário (frontend + backend)
-scripts/                  prerender-meta.mjs (metadados por idioma + sitemap) · make-og-image.mjs
+scripts/                  prerender-meta.mjs (metadados por rota + sitemap) · make-og-image.mjs
 src/
   app/         Rotas, providers e contextos (rota, abertura, unidade ativa)
   layout/      Header, MenuOverlay, Intro (abertura), Footer, CookieBanner, LangSwitch
@@ -58,13 +58,15 @@ src/
 
 ## Rotas e idiomas
 
-| Página     | Português         | English       |
-| ---------- | ----------------- | ------------- |
-| Home       | `/pt`             | `/en`         |
-| Privacidade| `/pt/privacidade` | `/en/privacy` |
-| Cookies    | `/pt/cookies`     | `/en/cookies` |
+| Página      | URL             |
+| ----------- | --------------- |
+| Home        | `/`             |
+| Privacidade | `/privacidade`  |
+| Cookies     | `/cookies`      |
 
-`/` redireciona para `/pt`. O build gera um HTML por rota com `lang`, título, descrição, canonical, `hreflang`, Open Graph e JSON-LD próprios.
+O idioma não faz parte da URL. Ordem de escolha: `?lang=pt|en` (link compartilhável; o parâmetro é removido após a leitura) → escolha salva no seletor (`localStorage`) → idioma do navegador (`pt*`/`en*`) → português. Robôs de busca sempre recebem PT. Os endereços antigos (`/pt`, `/en`, `/en/privacy`…) redirecionam para os novos (ver `vercel.json`).
+
+O build gera um HTML por rota com título, descrição, canonical, Open Graph e JSON-LD (em PT).
 
 ## Formulário de agendamento → Google Forms
 
@@ -103,10 +105,10 @@ Enquanto essas variáveis não existirem, o endpoint responde `503` e o formulá
 
 ## Deploy (Vercel)
 
-1. Importe este repositório na Vercel (framework detectado: Vite). `vercel.json` já define build, rewrites da SPA, redirect `/ → /pt` e cabeçalhos de segurança.
+1. Importe este repositório na Vercel (framework detectado: Vite). `vercel.json` já define build, rewrites da SPA, redirects dos endereços antigos com idioma e cabeçalhos de segurança.
 2. Cadastre as variáveis de ambiente (acima) em Production e Preview.
 3. Cada push na `main` publica em produção; outros branches geram ambientes de preview.
-4. Aponte o domínio `tera.com.br` para o projeto (HTTPS automático). Se o domínio final for outro, atualize `origin` em `src/seo/routes.json`, `src/config/site.ts` e `public/robots.txt`.
+4. Aponte o domínio `www.terahubs.com.br` para o projeto (HTTPS automático). Se o domínio mudar, atualize `origin` em `src/seo/routes.json`, `src/config/site.ts` e `public/robots.txt`.
 
 ## Marca
 
@@ -122,7 +124,7 @@ Todos os projetos publicados são **conceitos** e aparecem identificados assim n
 
 - [ ] Criar o Google Form e configurar as variáveis `GFORM_*` (teste um envio real em produção).
 - [ ] Criar a propriedade GA4 e definir `VITE_GA_ID`; verificar o domínio no Search Console.
-- [ ] Confirmar a disponibilidade e configurar o domínio `tera.com.br`.
+- [x] Domínio `www.terahubs.com.br` configurado na Vercel.
 - [ ] **Revisão jurídica** das políticas em `src/content/legal.ts` (rascunho técnico).
 - [ ] Validar as logomarcas de TERA KIDS, LAB e STUDIO com os arquivos finais aprovados.
 - [ ] Informar redes sociais oficiais em `src/config/site.ts`, se houver.

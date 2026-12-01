@@ -44,7 +44,7 @@ export function CookieBanner() {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-mist">
         {t.cookies.text}{' '}
-        <Link to={routePath('cookies', t.lang)} className="text-ice underline decoration-ice/30 underline-offset-4 hover:text-mint">
+        <Link to={routePath('cookies')} className="text-ice underline decoration-ice/30 underline-offset-4 hover:text-mint">
           {t.cookies.policy}
         </Link>
         .
