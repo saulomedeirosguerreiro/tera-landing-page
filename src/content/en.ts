@@ -377,6 +377,7 @@ export const en: Content = {
     title: 'Every great idea starts with a *conversation*.',
     text: 'Want to develop a solution, create a product or explore new possibilities with TERA? Tell us a little about your project.',
     emailLabel: 'Or write directly to',
+    whatsappLabel: 'Or message us on WhatsApp',
     sceneLabel: 'Rings of glass and metal slowly rotating.',
   },
 
@@ -461,6 +462,7 @@ export const en: Content = {
     preferences: 'Cookie preferences',
     rights: 'All rights reserved.',
     location: 'Fortaleza, Ceará — Brazil',
+    socialLabel: 'TERA on {name} (opens in a new tab)',
     backToTop: 'Back to top',
   },
 

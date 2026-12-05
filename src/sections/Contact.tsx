@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useReveal } from '../animations/motion'
+import { SocialGlyph, SocialLinks } from '../brand/SocialIcons'
 import { SITE } from '../config/site'
 import { ScheduleForm } from '../forms/ScheduleForm'
 import { Rich, useContent } from '../i18n'
@@ -47,6 +48,21 @@ export function Contact() {
               {SITE.email}
             </a>
           </p>
+          <p className="mt-3 text-sm text-mist" data-reveal>
+            {t.contact.whatsappLabel}{' '}
+            <a
+              href={SITE.whatsapp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-ice underline decoration-ice/30 underline-offset-4 transition-colors hover:text-mint hover:decoration-mint"
+            >
+              <SocialGlyph icon="whatsapp" size={16} />
+              {SITE.whatsapp.display}
+            </a>
+          </p>
+          <div className="mt-8" data-reveal>
+            <SocialLinks label={(name) => t.footer.socialLabel.replace('{name}', name)} />
+          </div>
         </div>
 
         <div data-reveal>

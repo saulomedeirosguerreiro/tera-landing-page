@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useConsent } from '../analytics/consent'
 import { useSectionNav } from '../app/context'
 import { TeraLogo } from '../brand/Logo'
+import { SocialGlyph, SocialLinks } from '../brand/SocialIcons'
 import { SITE } from '../config/site'
 import { useContent } from '../i18n'
 import { routePath } from '../seo/useSeo'
@@ -62,6 +63,17 @@ export function Footer() {
                 {SITE.email}
               </a>
             </li>
+            <li>
+              <a
+                href={SITE.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-ice/70 transition-colors duration-300 hover:text-mint"
+              >
+                <SocialGlyph icon="whatsapp" size={16} />
+                {SITE.whatsapp.display}
+              </a>
+            </li>
             <li className="text-mist">{t.footer.location}</li>
             <li>
               <a href={href('contact')} onClick={(event) => go('contact', event)} className={link}>
@@ -70,15 +82,7 @@ export function Footer() {
             </li>
           </ul>
           {SITE.social.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-4 text-xs text-ice/50">
-              {SITE.social.map((item) => (
-                <li key={item.url}>
-                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-mint">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks className="mt-6" label={(name) => t.footer.socialLabel.replace('{name}', name)} />
           )}
         </div>
       </div>

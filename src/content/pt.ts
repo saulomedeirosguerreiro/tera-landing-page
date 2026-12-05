@@ -386,6 +386,7 @@ export const pt = {
     title: 'Toda grande ideia começa com uma *conversa*.',
     text: 'Quer desenvolver uma solução, criar um produto ou explorar novas possibilidades com a TERA? Conte um pouco sobre seu projeto.',
     emailLabel: 'Ou escreva diretamente para',
+    whatsappLabel: 'Ou fale pelo WhatsApp',
     sceneLabel: 'Anéis de vidro e metal girando lentamente.',
   },
 
@@ -470,6 +471,7 @@ export const pt = {
     preferences: 'Preferências de cookies',
     rights: 'Todos os direitos reservados.',
     location: 'Fortaleza, Ceará — Brasil',
+    socialLabel: 'TERA no {name} (abre em nova aba)',
     backToTop: 'Voltar ao topo',
   },
 

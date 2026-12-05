@@ -31,6 +31,8 @@ function structuredData(route) {
     url: seo.origin,
     logo: `${seo.origin}/favicon.svg`,
     email: 'teralabb@gmail.com',
+    telephone: '+55-85-99104-1549',
+    sameAs: ['https://www.instagram.com/teralab.br/', 'https://www.tiktok.com/@tera38031'],
     slogan: 'Tecnologia que transforma ideias em realidade.',
     description: route.description[LANG],
     address: { '@type': 'PostalAddress', addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' },
